@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+results/*
+!results/.gitkeep
+data/
+*.h5ad
+*.h5
+*.npz
+*.npy
+*.csv.gz
+*.mtx
+*.tif
+*.svs
+*.png
+*.jpg

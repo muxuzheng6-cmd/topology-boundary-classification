@@ -1,0 +1,15 @@
+{
+  "assignments": "../../ST/RCTD_CellCharter_HD/niche_assignments.csv.gz",
+  "rctd_features": "../../ST/RCTD_CellCharter_HD/cellcharter_features.npz",
+  "processed_data_dir": "../../ST",
+  "output_dir": "../results",
+  "slides": ["P1CRC", "P2CRC", "P5CRC"],
+  "inner_niche": "N2",
+  "outer_niche": "N5",
+  "tumor_threshold": 0.5,
+  "segment_tile_bins": 32,
+  "min_interface_component": 50,
+  "band_bins": 12,
+  "de_sample_per_class_per_slide": 5000,
+  "random_seed": 20270102
+}
