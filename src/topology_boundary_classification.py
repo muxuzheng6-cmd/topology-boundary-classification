@@ -206,7 +206,7 @@ def make_slide_features(q, tumor_p, frac, types, slide):
 
 def main():
     A = pd.read_csv(ASSIGN, index_col=0)
-    feature_path = Path(os.environ.get('PIPELINE_RCTD_FEATURES', OUT / 'cellcharter_features.npz'))
+    feature_path = Path(os.environ.get('PIPELINE_DECONVOLUTION_FEATURES', OUT / 'deconvolution_features.npz'))
     D = np.load(feature_path, allow_pickle=True)
     ids = pd.Index(D['ids'].astype(str))
     ep_idx = np.array([str(x).startswith('EP_') for x in D['types']], dtype=bool)

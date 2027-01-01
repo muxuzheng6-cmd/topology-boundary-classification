@@ -1,20 +1,18 @@
 # Topology-defined tumor boundary analysis for Visium HD
 
-这个项目用于在已经由 CellCharter 识别出的 N2/N5 肿瘤边界区域内，依据空间拓扑表型将边界分为侵袭性样和非侵袭性样亚域，并比较两类边界的细胞组成、差异基因和 GO/KEGG 富集通路。
+这个项目用于在用户通过邻域识别工具预先确定的肿瘤边界邻域内，依据空间拓扑表型将边界分为侵袭性样和非侵袭性样亚域，并比较两类边界的细胞组成、差异基因和 GO/KEGG 富集通路。
 
-The pipeline is designed for Visium HD data. N2 and N5 are treated as a preselected boundary region. The pipeline does not re-identify N2 or N5.
+The pipeline is designed for Visium HD data. The user provides pre-identified tumor-boundary neighborhoods and deconvolution-derived spot-level cell proportions. The pipeline does not perform neighborhood identification.
 
 ## 研究设计
 
 1. 合并 N2 和 N5 spot，保留每张切片的空间坐标。
 2. 根据 N2-N5 八邻域接触关系提取边界界面。
 3. 将界面分割成局部边界片段。
-4. 使用所有 `EP_*` RCTD 亚型比例之和构建独立肿瘤占位概率。
-5. 计算局部拓扑特征，包括 LCF、FI、边界粗糙度、肿瘤-外周混合指数、局部 RCTD 组成熵、N5 外侧肿瘤比例和肿瘤向外侧延伸程度。
-6. 使用二维 Gaussian mixture model 对边界片段进行二分类。
-7. 使用 RCTD 组成、表达差异和通路富集进行独立验证。
-
-EP_MMP7、Macro_SPP1、ECM 或免疫抑制表达模块不参与拓扑分类，避免分类和验证之间循环使用同一信息。
+4. 使用反卷积结果中所有 `EP_*` 亚型比例之和构建独立肿瘤占位概率。
+5. 计算局部拓扑特征，包括 LCF、FI、边界粗糙度、肿瘤-外周混合指数、局部细胞组成熵、外侧边界中的肿瘤比例和肿瘤向外侧延伸程度。
+6. 使用二维 Gaussian mixture model 对边界片段进行二分类，用于识别侵袭性边缘与非侵袭性边缘。
+7. 使用反卷积细胞组成、表达差异和通路富集进行独立验证。
 
 ## 输入文件
 
@@ -22,13 +20,13 @@ EP_MMP7、Macro_SPP1、ECM 或免疫抑制表达模块不参与拓扑分类，�
 
 ```text
 niche_assignments.csv.gz
-cellcharter_features.npz
+deconvolution_features.npz
 <processed_data_dir>/<slide>/<slide>_processed.h5ad
 ```
 
 `niche_assignments.csv.gz` 至少需要包含 `slide`、`barcode`、`array_row`、`array_col` 和 `niche` 列。
 
-`cellcharter_features.npz` 需要包含 `ids`、`fractions` 和 `types` 数组。`ids` 需要与 niche assignments 的 index 对齐。
+`deconvolution_features.npz` 需要包含 `ids`、`fractions` 和 `types` 数组。`ids` 需要与 niche assignments 的 index 对齐。该文件可以来自任意反卷积工具，只要提供每个 spot 的细胞比例矩阵。
 
 每张 h5ad 需要包含 `obs_names`、`layers["counts"]`、`obsm["spatial"]` 和 `uns["spatial"][slide]`。
 

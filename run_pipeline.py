@@ -17,7 +17,7 @@ def read_config(path: Path) -> dict:
     with path.open() as handle:
         cfg = json.load(handle)
     base = path.parent
-    for key in ('assignments', 'rctd_features', 'processed_data_dir', 'output_dir'):
+    for key in ('assignments', 'deconvolution_features', 'processed_data_dir', 'output_dir'):
         if key in cfg:
             p = Path(cfg[key]).expanduser()
             cfg[key] = str((base / p).resolve()) if not p.is_absolute() else str(p.resolve())
@@ -33,7 +33,7 @@ def main() -> None:
                         default=['all'])
     args = parser.parse_args()
     cfg = read_config(Path(args.config).resolve())
-    required = ['assignments', 'rctd_features', 'processed_data_dir', 'output_dir']
+    required = ['assignments', 'deconvolution_features', 'processed_data_dir']
     missing = [k for k in required if not Path(cfg[k]).exists()]
     if missing:
         raise FileNotFoundError('Missing configured paths: ' + ', '.join(missing))
@@ -42,7 +42,7 @@ def main() -> None:
     env = os.environ.copy()
     mapping = {
         'PIPELINE_ASSIGNMENTS': cfg['assignments'],
-        'PIPELINE_RCTD_FEATURES': cfg['rctd_features'],
+        'PIPELINE_DECONVOLUTION_FEATURES': cfg['deconvolution_features'],
         'PIPELINE_PROCESSED_DATA_DIR': cfg['processed_data_dir'],
         'PIPELINE_OUTPUT_DIR': cfg['output_dir'],
         'PIPELINE_SLIDES': ','.join(cfg.get('slides', ['P1CRC', 'P2CRC', 'P5CRC'])),

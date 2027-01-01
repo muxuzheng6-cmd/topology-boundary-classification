@@ -16,7 +16,7 @@ classes = ['invasive_like_boundary', 'non_invasive_like_boundary']
 
 
 def composition_comparison(assign):
-    feature_path = Path(os.environ.get('PIPELINE_RCTD_FEATURES', OUT / 'cellcharter_features.npz'))
+    feature_path = Path(os.environ.get('PIPELINE_DECONVOLUTION_FEATURES', OUT / 'deconvolution_features.npz'))
     D = np.load(feature_path, allow_pickle=True, mmap_mode='r')
     ids = pd.Index(D['ids'].astype(str))
     q = assign.copy()

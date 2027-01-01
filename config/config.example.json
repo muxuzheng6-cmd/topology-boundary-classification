@@ -1,8 +1,8 @@
 {
-  "assignments": "../../ST/RCTD_CellCharter_HD/niche_assignments.csv.gz",
-  "rctd_features": "../../ST/RCTD_CellCharter_HD/cellcharter_features.npz",
-  "processed_data_dir": "../../ST",
-  "output_dir": "../results",
+  "assignments": "/path/to/boundary_niche_assignments.csv.gz",
+  "deconvolution_features": "/path/to/deconvolution_features.npz",
+  "processed_data_dir": "/path/to/processed_visiumhd",
+  "output_dir": "./results",
   "slides": ["P1CRC", "P2CRC", "P5CRC"],
   "inner_niche": "N2",
   "outer_niche": "N5",
