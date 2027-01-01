@@ -105,7 +105,6 @@ topology_boundary_KEGG_comparison.pdf
 - spot 之间存在空间自相关。spot 级 Wilcoxon 和 Mann-Whitney p 值适合探索性分析，正式研究建议使用边界片段或患者层面的伪 bulk、混合效应模型进行复核。
 - 建议测试 `tumor_threshold`、`segment_tile_bins` 和 `band_bins` 的敏感性。
 - 建议使用病理边界、肿瘤标记、EMT、ECM 和免疫抑制标记进行独立验证。
-- 非侵袭性样边界中出现的神经退行性疾病 KEGG 名称可能由线粒体和氧化磷酸化基因驱动，不能直接解释为神经退行性疾病生物学。
 
 ## GitHub 发布建议
 
